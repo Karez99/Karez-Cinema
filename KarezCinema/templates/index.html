@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کارێز - پلاتفۆرمی فیلمی کوردی</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>کارێز</h1>
+    <form action="/" method="GET" style="display: flex; gap: 10px;">
+        <input type="text" name="search" value="{{ search_query }}" placeholder="بگەڕێ بۆ فیلم..." 
+           style="padding: 8px 15px; background: #222; border: 1px solid var(--glass-border); color: white; border-radius: 20px; outline: none;">
+        <button type="submit" class="btn" style="padding: 5px 15px; font-size: 14px; border-radius: 20px;">گەڕان</button>
+    </form>
+        <nav>
+            <a href="#">سەرەکی</a>
+            <a href="#">نوێترین فیلمەکان</a>
+            <a href="#">زنجیرەکان</a>
+            <a href="#">دۆبلاژکراوی کوردی</a>
+            <a href="#">ژێرنووس</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero-slider">
+        <div class="hero-content">
+            <h2 id="slider-title">بارگۆڕانی فیلم...</h2>
+            <p id="slider-desc">تکایە چاوەڕوان بە...</p>
+            <button class="btn">سەیرکردنی ئێستا</button>
+        </div>
+    </section>
+
+    <section class="movies-section">
+        <h2>نوێترین فیلمەکان پێشنیارکراو</h2>
+        <div class="movies-grid">
+            
+            {% for movie in movies %}
+            <a href="{{ url_for('watch_movie', movie_id=movie.id) }}" style="text-decoration: none; color: inherit;">
+                <div class="movie-card">
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }}">
+                    <div class="movie-info">
+                        <h3>{{ movie.title }}</h3>
+                        <span>{{ movie.release_year }} • {{ movie.genre }} ({{ movie.category }})</span>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <p>هیچ فیلمێک لە داتابەیسەکەدا نییە!</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

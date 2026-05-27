@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }} - کارێز</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .player-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* رێژەی 16:9 بۆ شاشەی ڤیدیۆ */
+            height: 0;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .movie-details {
+            margin-top: 25px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .movie-details h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        .meta-info {
+            color: #888;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .movie-description {
+            line-height: 1.8;
+            color: #dddddd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><a href="/" style="color: var(--primary-color); text-decoration: none;">کارێز</a></h1>
+        <nav>
+            <a href="/">سەرەکی</a>
+            <a href="#">نوێترین فیلمەکان</a>
+            <a href="#">زنجیرەکان</a>
+        </nav>
+    </header>
+
+    <div class="player-container">
+        <div class="video-wrapper">
+            <video controls poster="{{ movie.poster_url }}">
+                <source src="{{ movie.video_url }}" type="video/mp4">
+                وێب بڕاوسەرەکەت پاڵپشتی ئەم ڤیدیۆیە ناکات.
+            </video>
+        </div>
+
+        <div class="movie-details">
+            <h2>{{ movie.title }}</h2>
+            <div class="meta-info">
+                <span>ساڵ: {{ movie.release_year }}</span> | 
+                <span>جۆر: {{ movie.genre }}</span> | 
+                <span>پۆلێن: {{ movie.category }}</span>
+            </div>
+            <p class="movie-description">{{ movie.description }}</p>
+        </div>
+    </div>
+
+</body>
+</html>
